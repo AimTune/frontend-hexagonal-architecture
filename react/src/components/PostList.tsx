@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useListPosts } from "../providers/PostProvider";
-import type { Post } from "../domain/entities/Post";
+import type { Post } from "../../../core/domain/entities/Post";
 import "./PostList.css";
 
 const PostList: React.FC = () => {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, inject } from "vue";
-import { CreatePost } from "@/application/usecases/CreatePost";
+import { CreatePost } from "../../../../core/application/usecases/CreatePost";
 import { CREATE_POST_USECASE_KEY } from "@/providers/PostProvider";
 
 const createPostService = inject<CreatePost>(CREATE_POST_USECASE_KEY);

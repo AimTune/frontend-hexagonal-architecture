@@ -1,7 +1,7 @@
 import React, { createContext, useContext } from "react";
-import { CreatePost } from "../application/usecases/CreatePost";
-import { ListPosts } from "../application/usecases/ListPosts";
-import { AxiosPostRepositoryAdapter } from "../infrastructure/api/AxiosPostRepositoryAdapter";
+import { CreatePost } from "../../../core/application/usecases/CreatePost";
+import { ListPosts } from "../../../core/application/usecases/ListPosts";
+import { AxiosPostRepositoryAdapter } from "../../../core/infrastructure/api/AxiosPostRepositoryAdapter";
 
 const postRepository = new AxiosPostRepositoryAdapter();
 const createPostUseCase = new CreatePost(postRepository);
