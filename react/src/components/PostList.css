@@ -1,0 +1,14 @@
+.post-list ul {
+  margin: 16px;
+  margin-left: 32px;
+  display: inline-block;
+}
+
+.post-list h1 {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.post-list li {
+  margin-bottom: 12px;
+}
