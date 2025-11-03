@@ -1,7 +1,7 @@
 import { type App, type Plugin } from "vue";
-import { CreatePost } from "../../../core/application/usecases/CreatePost";
+import { CreatePostUseCase } from "../../../core/application/usecases/CreatePostUseCase";
 import { AxiosPostRepositoryAdapter } from "../../../core/infrastructure/api/AxiosPostRepositoryAdapter";
-import { ListPosts } from "../../../core/application/usecases/ListPosts";
+import { ListPostsUseCase } from "../../../core/application/usecases/ListPostsUseCase";
 
 export const CREATE_POST_USECASE_KEY = Symbol("CREATE_POST_USECASE_KEY");
 export const LIST_POST_USECASE_KEY = Symbol("LIST_POST_USECASE_KEY");
@@ -13,8 +13,8 @@ const PostProviderPlugin: Plugin = {
     
     app.provide(POST_REPOSITORY_KEY, repository)
 
-    app.provide(CREATE_POST_USECASE_KEY, new CreatePost(repository))
-    app.provide(LIST_POST_USECASE_KEY, new ListPosts(repository))
+    app.provide(CREATE_POST_USECASE_KEY, new CreatePostUseCase(repository))
+    app.provide(LIST_POST_USECASE_KEY, new ListPostsUseCase(repository))
   },
 };
 

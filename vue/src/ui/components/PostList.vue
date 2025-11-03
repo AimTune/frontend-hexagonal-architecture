@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted, inject } from "vue";
-import { ListPosts } from "../../../../core/application/usecases/ListPosts";
+import { ListPostsUseCase } from "../../../../core/application/usecases/ListPostsUseCase";
 import { LIST_POST_USECASE_KEY } from "@/providers/PostProvider";
 import type { Post } from "../../../../core/domain/entities/Post";
 
-const service = inject<ListPosts>(LIST_POST_USECASE_KEY);
+const service = inject<ListPostsUseCase>(LIST_POST_USECASE_KEY);
 
 if (!service) {
   throw new Error("ListPosts service not provided");

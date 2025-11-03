@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, inject } from "vue";
-import { CreatePost } from "../../../../core/application/usecases/CreatePost";
+import { CreatePostUseCase } from "../../../../core/application/usecases/CreatePostUseCase";
 import { CREATE_POST_USECASE_KEY } from "@/providers/PostProvider";
 
-const createPostService = inject<CreatePost>(CREATE_POST_USECASE_KEY);
+const createPostService = inject<CreatePostUseCase>(CREATE_POST_USECASE_KEY);
 
 if (!createPostService) {
   throw new Error("CreatePost service not provided");

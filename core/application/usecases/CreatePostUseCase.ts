@@ -1,7 +1,7 @@
 import { Post } from "../../domain/entities/Post";
 import type { PostRepositoryPort } from "../../domain/ports/repositories/PostRepositoryPort";
 
-export class CreatePost {
+export class CreatePostUseCase {
     constructor(private postRepo: PostRepositoryPort) { }
 
     async execute(title: string, body: string, userId: number) {

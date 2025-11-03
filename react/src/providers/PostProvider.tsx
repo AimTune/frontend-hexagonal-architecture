@@ -1,20 +1,20 @@
 import React, { createContext, useContext } from "react";
-import { CreatePost } from "../../../core/application/usecases/CreatePost";
-import { ListPosts } from "../../../core/application/usecases/ListPosts";
+import { CreatePostUseCase } from "../../../core/application/usecases/CreatePostUseCase";
+import { ListPostsUseCase } from "../../../core/application/usecases/ListPostsUseCase";
 import { AxiosPostRepositoryAdapter } from "../../../core/infrastructure/api/AxiosPostRepositoryAdapter";
 
 const postRepository = new AxiosPostRepositoryAdapter();
-const createPostUseCase = new CreatePost(postRepository);
-const listPostsUseCase = new ListPosts(postRepository);
+const createPostUseCase = new CreatePostUseCase(postRepository);
+const listPostsUseCase = new ListPostsUseCase(postRepository);
 
 interface PostContextType {
-  createPost: CreatePost;
-  listPosts: ListPosts;
+  createPost: CreatePostUseCase;
+  listPosts: ListPostsUseCase;
 }
 
-const PostContext = createContext<PostContextType | null>(null);
+export const PostContext = createContext<PostContextType | null>(null);
 
-export const PostProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const PostProvider: React.FC<{ children: React.ReactNode; }> = ({ children }) => (
   <PostContext.Provider value={{ createPost: createPostUseCase, listPosts: listPostsUseCase }}>
     {children}
   </PostContext.Provider>
